@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 
 function App() {
@@ -9,6 +9,7 @@ function App() {
   const [stopwatchTime, setStopwatchTime] = useState(0);
   const [isStopwatchRunning, setIsStopwatchRunning] = useState(false);
   const [activeTab, setActiveTab] = useState('clock');
+  const timerFinishedAlertedRef = useRef(false);
 
   // Update current time every second
   useEffect(() => {
@@ -27,7 +28,10 @@ function App() {
           const newTime = time - 1;
           if (newTime <= 0) {
             setIsTimerRunning(false);
-            setTimeout(() => alert('Timer finished!'), 100);
+            if (!timerFinishedAlertedRef.current) {
+              timerFinishedAlertedRef.current = true;
+              setTimeout(() => alert('Timer finished!'), 100);
+            }
             return 0;
           }
           return newTime;
@@ -67,6 +71,7 @@ function App() {
   const startTimer = () => {
     const minutes = parseInt(timerInput);
     if (minutes > 0) {
+      timerFinishedAlertedRef.current = false;
       setTimerTime(minutes * 60);
       setIsTimerRunning(true);
       setTimerInput('');
@@ -75,11 +80,13 @@ function App() {
 
   const stopTimer = () => {
     setIsTimerRunning(false);
+    timerFinishedAlertedRef.current = false;
   };
 
   const resetTimer = () => {
     setIsTimerRunning(false);
     setTimerTime(0);
+    timerFinishedAlertedRef.current = false;
   };
 
   const startStopwatch = () => {

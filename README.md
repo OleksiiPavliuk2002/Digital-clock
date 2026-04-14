@@ -9,3 +9,7 @@ A simple and clean React application featuring a digital clock with timer and st
 - **Effects**: Glowing text shadows and hover animations
 - **Layout**: Centered container with clean spacing
 - **Responsive**: Mobile-friendly design
+
+THe project looks like:
+
+![clock](./clock.gif)
